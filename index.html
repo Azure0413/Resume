@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuan-Yen (Eric) Chen | AI Research &amp; Engineering Portfolio</title>
+<meta name="description" content="Kuan-Yen Chen, M.S. in Computer Science and Information Engineering, NCKU. Research and projects in image restoration, computer vision, generative AI, and full-stack development.">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ Design Tokens ============ */
+:root{
+  --sky:#1976d2;
+  --deep:#0d47a1;
+  --mid:#1565c0;
+  --bright:#42a5f5;
+  --pale:#90caf9;
+  --mist:#e3f2fd;
+  --whisper:#f6faff;
+  --white:#ffffff;
+  --ink:#17263c;
+  --ink-soft:#46586e;
+  --grey:#78909c;
+  --accent:#ff6b35;
+  --gold:#ffc400;
+  --magenta:#e91e8c;
+  --line:rgba(21,101,192,.12);
+  --shadow:0 6px 24px rgba(13,71,161,.07);
+  --shadow-hover:0 20px 45px rgba(13,71,161,.16);
+  --radius:18px;
+  --font-display:'Inter','Noto Sans TC',sans-serif;
+  --font-body:'Inter','Noto Sans TC',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:var(--font-body);
+  background:var(--white);
+  color:var(--ink);
+  line-height:1.85;
+  overflow-x:hidden;
+}
+@media (pointer:fine){ body{cursor:none} body a,body button,body .thesis-tab{cursor:none} }
+::selection{background:var(--bright);color:#fff}
+img{max-width:100%}
+a{color:var(--mid)}
+
+/* ============ Custom Cursor (ukiyo-e flow) ============ */
+.cursor-dot,.cursor-ring,.trail-dot{
+  position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+  border-radius:50%;will-change:transform;
+}
+.cursor-dot{width:8px;height:8px;background:var(--sky);transform:translate(-50%,-50%)}
+.cursor-ring{
+  width:36px;height:36px;border:2px solid rgba(25,118,210,.55);
+  transform:translate(-50%,-50%);
+  transition:width .25s ease,height .25s ease,border-color .25s ease,background .25s ease;
+}
+.cursor-ring.is-hover{
+  width:56px;height:56px;border-color:var(--accent);
+  background:rgba(255,107,53,.08);
+}
+.trail-dot{width:6px;height:6px;background:var(--bright);opacity:.8}
+.trail-dot:nth-child(odd){background:var(--pale)}
+.trail-dot:nth-child(3n){width:4px;height:4px;background:var(--sky)}
+.ripple{
+  position:fixed;border-radius:50%;pointer-events:none;z-index:9998;
+  border:2px solid var(--bright);transform:translate(-50%,-50%);
+  animation:rippleAnim .7s ease-out forwards;
+}
+@keyframes rippleAnim{
+  from{width:10px;height:10px;opacity:.9}
+  to{width:110px;height:110px;opacity:0}
+}
+@media (pointer:coarse){
+  .cursor-dot,.cursor-ring,.trail-dot{display:none}
+}
+
+/* ============ Navigation ============ */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 6%;
+  background:rgba(255,255,255,.82);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:box-shadow .35s,padding .35s,background .35s;
+}
+nav.scrolled{
+  box-shadow:0 4px 24px rgba(13,71,161,.1);
+  padding:12px 6%;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{
+  width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(135deg,var(--mid),var(--bright));
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-weight:600;font-size:1rem;letter-spacing:.5px;
+  box-shadow:0 4px 14px rgba(21,101,192,.35);
+}
+.logo-text{display:flex;flex-direction:column;line-height:1.2}
+.logo-text b{color:var(--ink);font-size:1.02rem;font-weight:700}
+.logo-text span{color:var(--grey);font-size:.72rem;font-family:var(--font-mono);letter-spacing:1px}
+.nav-links{display:flex;gap:6px}
+.nav-links a{
+  text-decoration:none;color:var(--ink-soft);font-weight:500;font-size:.92rem;
+  padding:8px 14px;border-radius:10px;transition:color .25s,background .25s;
+}
+.nav-links a:hover{color:var(--mid);background:var(--mist)}
+.hamburger{display:none;background:none;border:none;font-size:1.4rem;color:var(--mid)}
+@media (max-width:880px){
+  .nav-links{
+    position:fixed;top:68px;right:0;flex-direction:column;
+    background:rgba(255,255,255,.98);backdrop-filter:blur(18px);
+    width:min(260px,80vw);padding:18px;gap:4px;
+    border-radius:0 0 0 20px;box-shadow:-8px 12px 30px rgba(13,71,161,.12);
+    transform:translateX(110%);transition:transform .35s ease;
+  }
+  .nav-links.open{transform:translateX(0)}
+  .hamburger{display:block}
+}
+
+/* ============ Hero ============ */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:130px 6% 90px;
+  background:
+    radial-gradient(ellipse 800px 500px at 85% 12%,rgba(144,202,249,.28),transparent 60%),
+    radial-gradient(ellipse 700px 600px at 8% 90%,rgba(227,242,253,.85),transparent 65%),
+    var(--white);
+  overflow:hidden;
+}
+#particles{position:absolute;inset:0;width:100%;height:100%}
+.hero-deco{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+.deco-1{width:420px;height:420px;border:1.5px dashed rgba(66,165,245,.35);top:-120px;right:-110px}
+.deco-2{width:200px;height:200px;background:radial-gradient(circle,rgba(255,196,0,.16),transparent 70%);bottom:12%;left:4%}
+.deco-3{width:120px;height:120px;border:2px solid rgba(255,107,53,.2);top:22%;left:10%}
+.hero-inner{
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:center;
+  gap:70px;max-width:1180px;width:100%;flex-wrap:wrap-reverse;
+}
+.hero-content{flex:1 1 460px;min-width:300px}
+.eyebrow{
+  font-family:var(--font-mono);font-size:.8rem;letter-spacing:3px;
+  color:var(--sky);text-transform:uppercase;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:'';width:34px;height:2px;background:var(--accent);display:inline-block}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.5rem,5.5vw,3.9rem);
+  font-weight:800;line-height:1.15;color:var(--ink);letter-spacing:-.5px;
+}
+.hero h1 .en{
+  display:block;font-size:clamp(1.1rem,2.2vw,1.5rem);font-weight:600;
+  color:var(--mid);margin-top:6px;letter-spacing:1px;
+}
+.typewriter-wrap{
+  min-height:2.4em;margin:18px 0 10px;
+  font-family:var(--font-mono);font-size:clamp(1rem,2vw,1.25rem);font-weight:500;
+  color:var(--deep);
+}
+.typewriter{border-right:3px solid var(--accent);padding-right:6px;animation:blink .75s step-end infinite}
+@keyframes blink{50%{border-color:transparent}}
+.hero-tagline{color:var(--ink-soft);font-size:1.05rem;max-width:560px;margin-bottom:6px}
+.hero-tagline-en{
+  color:var(--grey);font-size:.92rem;font-style:italic;max-width:560px;margin-bottom:30px;
+}
+.btn-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:13px 30px;border-radius:50px;text-decoration:none;
+  font-weight:600;font-size:.95rem;letter-spacing:.3px;
+  transition:transform .3s,box-shadow .3s,background .3s;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--mid),var(--sky));color:#fff;
+  box-shadow:0 8px 22px rgba(21,101,192,.32);
+}
+.btn-primary:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(21,101,192,.42)}
+.btn-outline{border:2px solid var(--mid);color:var(--mid);background:transparent}
+.btn-outline:hover{background:var(--mist);transform:translateY(-4px)}
+.btn-ghost{color:var(--ink-soft);background:var(--whisper);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--mid);transform:translateY(-4px)}
+.hero-stats{display:flex;gap:clamp(14px,2.4vw,22px);flex-wrap:wrap}
+.stat{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+  background:rgba(255,255,255,.6);border:1px solid var(--line);
+  border-radius:14px;padding:16px 20px;min-width:128px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.stat:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(21,101,192,.12);border-color:rgba(66,165,245,.45)}
+.stat-ic{
+  width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--mid),var(--bright));color:#fff;
+  font-size:1rem;box-shadow:0 5px 14px rgba(21,101,192,.3);
+}
+.stat:nth-child(2) .stat-ic{background:linear-gradient(135deg,#ffb300,#ffd54f);color:#7a4f00;box-shadow:0 5px 14px rgba(255,179,0,.32)}
+.stat:nth-child(3) .stat-ic{background:linear-gradient(135deg,var(--accent),#ff8f5e);box-shadow:0 5px 14px rgba(255,107,53,.32)}
+.stat:nth-child(4) .stat-ic{background:linear-gradient(135deg,var(--sky),var(--pale));box-shadow:0 5px 14px rgba(25,118,210,.3)}
+.stat b{
+  font-family:var(--font-display);font-size:1.06rem;font-weight:700;
+  color:var(--ink);display:block;line-height:1.2;
+}
+.stat b sup{color:var(--accent);font-size:.65em;font-weight:700;top:-.4em}
+.stat span{font-size:.78rem;color:var(--grey);line-height:1.3}
+.hero-photo{flex:0 0 320px;position:relative;display:flex;justify-content:center}
+.photo-ring{
+  position:absolute;inset:-18px;border-radius:50%;
+  border:2px dashed var(--pale);
+  animation:spin 26s linear infinite;
+}
+.photo-ring::before{
+  content:'';position:absolute;width:14px;height:14px;border-radius:50%;
+  background:var(--accent);top:8%;left:82%;
+  box-shadow:0 0 14px rgba(255,107,53,.7);
+}
+.photo-ring::after{
+  content:'';position:absolute;width:10px;height:10px;border-radius:50%;
+  background:var(--gold);bottom:6%;left:14%;
+  box-shadow:0 0 12px rgba(255,196,0,.7);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-photo img{
+  width:300px;height:300px;border-radius:50%;object-fit:cover;
+  border:8px solid rgba(255,255,255,.92);
+  box-shadow:0 26px 60px rgba(13,71,161,.25);
+  position:relative;z-index:1;
+  transition:transform .4s ease;
+}
+.hero-photo:hover img{transform:scale(1.03)}
+@media (max-width:560px){
+  .hero-photo{flex:0 0 230px}
+  .hero-photo img{width:220px;height:220px}
+}
+
+/* ============ Wave divider ============ */
+.wave{display:block;width:100%;height:90px;margin-bottom:-2px}
+
+/* ============ Sections ============ */
+section{padding:100px 6%}
+.section-head{text-align:center;max-width:760px;margin:0 auto 64px}
+.section-head .eyebrow{justify-content:center}
+.section-head .eyebrow::after{content:'';width:34px;height:2px;background:var(--accent)}
+.section-head h2{
+  font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:800;color:var(--ink);
+  letter-spacing:-.5px;line-height:1.25;
+}
+.section-head p{color:var(--grey);margin-top:10px;font-size:.98rem}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ============ About ============ */
+.about-grid{
+  display:grid;grid-template-columns:1.45fr 1fr;gap:50px;
+  max-width:1100px;margin:0 auto;align-items:start;
+}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about-text p{margin-bottom:18px;color:var(--ink-soft);font-size:1.02rem}
+.about-text strong{color:var(--mid);font-weight:700}
+.about-side{
+  background:var(--whisper);border:1px solid var(--line);
+  border-radius:var(--radius);padding:32px;
+}
+.about-side h3{
+  font-size:1rem;color:var(--deep);margin-bottom:18px;
+  font-family:var(--font-mono);letter-spacing:1.5px;text-transform:uppercase;
+}
+.interest-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.itag{
+  padding:8px 16px;border-radius:30px;font-size:.85rem;font-weight:500;
+  background:#fff;border:1px solid var(--line);color:var(--mid);
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.itag:hover{transform:translateY(-3px);border-color:var(--bright);box-shadow:0 6px 16px rgba(21,101,192,.12)}
+.about-fact{display:flex;align-items:center;gap:14px;margin-bottom:14px;color:var(--ink-soft);font-size:.94rem}
+.about-fact i{
+  width:38px;height:38px;border-radius:10px;flex:0 0 38px;
+  background:var(--mist);color:var(--mid);
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;
+}
+
+/* ============ Education timeline ============ */
+.timeline{max-width:900px;margin:0 auto;position:relative}
+.timeline::before{
+  content:'';position:absolute;left:13px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(var(--bright),var(--pale));
+}
+.tcard{
+  position:relative;margin:0 0 36px 56px;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:32px 36px;box-shadow:var(--shadow);
+  transition:transform .35s,box-shadow .35s,border-color .35s;
+}
+.tcard:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:rgba(66,165,245,.4)}
+.tcard::before{
+  content:'';position:absolute;left:-50px;top:38px;width:16px;height:16px;border-radius:50%;
+  background:#fff;border:4px solid var(--sky);box-shadow:0 0 0 5px rgba(66,165,245,.18);
+}
+.tcard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.tcard h3{font-size:1.3rem;color:var(--ink);font-weight:700;line-height:1.4}
+.tcard h3 small{display:block;font-size:.85rem;color:var(--sky);font-weight:600;letter-spacing:.4px}
+.date-pill{
+  font-family:var(--font-mono);font-size:.78rem;color:var(--mid);font-weight:500;
+  background:var(--mist);padding:6px 16px;border-radius:30px;white-space:nowrap;
+}
+.tcard .role{color:var(--mid);font-weight:600;font-size:.95rem;margin-bottom:10px}
+.tcard ul{padding-left:20px;color:var(--ink-soft);font-size:.95rem}
+.tcard ul li{margin-bottom:6px}
+.tcard ul li::marker{color:var(--bright)}
+.pub{
+  background:var(--whisper);border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;padding:14px 18px;margin-top:14px;
+  font-size:.88rem;color:var(--ink-soft);
+}
+.pub a{color:var(--mid);font-weight:600;text-decoration:none;border-bottom:1px dashed var(--bright)}
+.tag{
+  display:inline-block;background:var(--mist);color:var(--mid);
+  padding:5px 13px;border-radius:8px;font-size:.78rem;font-weight:500;
+  margin:8px 8px 0 0;font-family:var(--font-mono);
+}
+.tag.hot{background:#fff1ea;color:var(--accent)}
+.tag.gold{background:#fff8db;color:#b28704}
+
+/* ============ Thesis ============ */
+#thesis{background:linear-gradient(180deg,var(--whisper),#eef6ff 60%,var(--whisper))}
+.thesis-box{
+  max-width:1080px;margin:0 auto;background:#fff;
+  border-radius:24px;border:1px solid var(--line);
+  box-shadow:var(--shadow);padding:clamp(26px,4vw,48px);
+}
+.thesis-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.thesis-tab{
+  padding:10px 24px;border-radius:30px;font-weight:600;font-size:.9rem;
+  background:var(--whisper);color:var(--ink-soft);border:1px solid var(--line);
+  transition:all .3s;user-select:none;
+}
+.thesis-tab:hover{border-color:var(--bright);color:var(--mid)}
+.thesis-tab.active{
+  background:linear-gradient(135deg,var(--mid),var(--sky));color:#fff;border-color:transparent;
+  box-shadow:0 6px 18px rgba(21,101,192,.35);
+}
+.thesis-content{display:none;animation:fadeUp .5s ease}
+.thesis-content.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.flow-diagram{display:flex;align-items:stretch;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:10px 0 24px}
+.flow-node{
+  flex:1 1 170px;background:#fff;border:2px solid var(--pale);
+  border-radius:14px;padding:20px 16px;text-align:center;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.flow-node:hover{transform:translateY(-6px);border-color:var(--sky);box-shadow:0 10px 24px rgba(21,101,192,.14)}
+.flow-node i{font-size:1.7rem;color:var(--bright);display:block;margin-bottom:10px}
+.flow-node h4{color:var(--deep);font-size:.98rem;margin-bottom:6px}
+.flow-node p{font-size:.8rem;color:var(--grey);line-height:1.6}
+.flow-node.stage{background:linear-gradient(160deg,#e8f3ff,#f3f9ff);border-color:var(--bright)}
+.flow-node.stage i{color:var(--mid)}
+.flow-arrow{align-self:center;color:var(--bright);font-size:1.3rem;flex:0 0 auto}
+@media (max-width:760px){.flow-arrow{transform:rotate(90deg);width:100%;text-align:center}}
+.flow-note{
+  background:var(--whisper);border-left:4px solid var(--accent);
+  padding:18px 22px;border-radius:0 12px 12px 0;color:var(--ink-soft);font-size:.95rem;
+}
+.tri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+@media (max-width:760px){.tri-grid{grid-template-columns:1fr}}
+.tri-card{
+  border-radius:16px;padding:26px 20px;text-align:center;
+  transition:transform .3s;
+}
+.tri-card:hover{transform:translateY(-6px)}
+.tri-card i{font-size:1.9rem;margin-bottom:12px;display:block}
+.tri-card h5{font-size:1.05rem;margin-bottom:4px}
+.tri-card .metric{font-family:var(--font-mono);font-size:.82rem;opacity:.85}
+.tri-card p{font-size:.82rem;margin-top:8px;opacity:.85}
+.tri-1{background:linear-gradient(150deg,var(--deep),var(--mid));color:#fff}
+.tri-2{background:linear-gradient(150deg,#ffb300,#ffd54f);color:#7a4f00}
+.tri-2 .metric,.tri-2 p{opacity:.92}
+.tri-3{background:linear-gradient(150deg,var(--accent),#ff8f5e);color:#fff}
+.thesis-list{list-style:none}
+.thesis-list li{
+  background:var(--whisper);border:1px solid var(--line);
+  padding:16px 20px;border-radius:12px;margin-bottom:12px;
+  display:flex;gap:14px;align-items:flex-start;color:var(--ink-soft);font-size:.95rem;
+  transition:transform .25s,border-color .25s;
+}
+.thesis-list li:hover{transform:translateX(6px);border-color:var(--bright)}
+.thesis-list i{color:var(--mid);margin-top:5px}
+.thesis-list strong{color:var(--ink)}
+
+/* ============ Projects ============ */
+.projects-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+  max-width:1200px;margin:0 auto;
+}
+@media (max-width:1080px){.projects-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.projects-grid{grid-template-columns:1fr}}
+.pcard{
+  position:relative;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 28px;
+  box-shadow:var(--shadow);overflow:hidden;
+  transition:box-shadow .35s,border-color .35s;
+  transform-style:preserve-3d;will-change:transform;
+  display:flex;flex-direction:column;
+}
+.pcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--sky),var(--bright),var(--pale));
+}
+.pcard.featured::before{background:linear-gradient(90deg,var(--accent),var(--gold))}
+.pcard::after{ /* glare */
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.65),transparent 45%);
+  transition:opacity .3s;
+}
+.pcard:hover{box-shadow:var(--shadow-hover);border-color:rgba(66,165,245,.45)}
+.pcard:hover::after{opacity:1}
+.pcard.featured{grid-column:span 2;background:linear-gradient(160deg,#fff 55%,#f0f7ff)}
+@media (max-width:680px){.pcard.featured{grid-column:span 1}}
+.pcard .badge{
+  position:absolute;top:18px;right:18px;
+  font-family:var(--font-mono);font-size:.68rem;font-weight:600;letter-spacing:1px;
+  padding:5px 12px;border-radius:30px;
+  background:#fff1ea;color:var(--accent);border:1px solid rgba(255,107,53,.3);
+}
+.pcard .badge.blue{background:var(--mist);color:var(--mid);border-color:rgba(66,165,245,.3)}
+.pcard .badge.gold{background:#fff8db;color:#b28704;border-color:rgba(255,196,0,.4)}
+.p-icon{
+  width:52px;height:52px;border-radius:14px;margin-bottom:18px;
+  background:linear-gradient(135deg,var(--mist),#fff);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;color:var(--mid);
+}
+.pcard h3{font-size:1.18rem;color:var(--ink);font-weight:700;line-height:1.45;margin-bottom:4px}
+.pcard .prole{font-family:var(--font-mono);font-size:.76rem;color:var(--sky);letter-spacing:.8px;margin-bottom:12px}
+.pcard p.desc{color:var(--ink-soft);font-size:.92rem;flex:1}
+.pcard .ptags{margin-top:16px}
+.plink{
+  display:inline-flex;align-items:center;gap:7px;margin-top:16px;
+  font-size:.86rem;font-weight:600;color:var(--mid);text-decoration:none;
+}
+.plink i{transition:transform .25s}
+.plink:hover i{transform:translateX(5px)}
+
+/* ============ Experience ============ */
+#experience{background:var(--whisper)}
+.exp-wrap{max-width:900px;margin:0 auto;display:grid;gap:30px}
+.exp-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:36px 40px;box-shadow:var(--shadow);
+  border-left:6px solid var(--bright);
+  transition:transform .35s,box-shadow .35s,border-left-color .35s;
+}
+.exp-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-left-color:var(--accent)}
+.exp-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-bottom:14px}
+.exp-head h3{font-size:1.3rem;color:var(--ink)}
+.exp-head .role{display:block;color:var(--mid);font-weight:600;font-size:.95rem;margin-top:2px}
+.exp-card ul{padding-left:20px;color:var(--ink-soft);font-size:.94rem}
+.exp-card ul li{margin-bottom:7px}
+.exp-card ul li::marker{color:var(--accent)}
+.exp-card ul strong{color:var(--ink)}
+
+/* ============ Skills ============ */
+.skills-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:30px;
+  max-width:1050px;margin:0 auto;
+}
+@media (max-width:840px){.skills-grid{grid-template-columns:1fr}}
+.skill-group{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:32px 34px;box-shadow:var(--shadow);
+}
+.skill-group h3{
+  display:flex;align-items:center;gap:12px;font-size:1.06rem;color:var(--ink);margin-bottom:24px;
+}
+.skill-group h3 i{
+  width:40px;height:40px;border-radius:11px;font-size:1rem;
+  background:linear-gradient(135deg,var(--mid),var(--bright));color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 5px 14px rgba(21,101,192,.3);
+}
+.skill-item{margin-bottom:18px}
+.skill-item:last-child{margin-bottom:0}
+.skill-label{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:7px}
+.skill-label span{color:var(--ink-soft);font-weight:500}
+.skill-label b{font-family:var(--font-mono);color:var(--mid);font-weight:600;font-size:.82rem}
+.skill-bar{height:9px;border-radius:6px;background:var(--mist);overflow:hidden}
+.skill-fill{
+  height:100%;width:0;border-radius:6px;
+  background:linear-gradient(90deg,var(--mid),var(--bright));
+  transition:width 1.25s cubic-bezier(.22,.8,.3,1);
+  position:relative;
+}
+.skill-fill::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;width:14px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55));
+}
+.lang-row{
+  max-width:1050px;margin:30px auto 0;display:flex;gap:24px;flex-wrap:wrap;justify-content:center;
+}
+.lang-chip{
+  display:flex;align-items:center;gap:14px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:16px 26px;box-shadow:var(--shadow);font-size:.95rem;color:var(--ink-soft);
+}
+.lang-chip i{color:var(--gold);font-size:1.2rem}
+.lang-chip b{color:var(--ink)}
+
+/* ============ Honors ============ */
+#honors{background:var(--whisper)}
+.honors-list{max-width:820px;margin:0 auto}
+.honor{
+  display:flex;align-items:center;gap:20px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:18px 26px;margin-bottom:14px;box-shadow:var(--shadow);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.honor:hover{transform:translateX(8px);box-shadow:var(--shadow-hover);border-color:rgba(66,165,245,.4)}
+.honor .h-icon{
+  width:46px;height:46px;flex:0 0 46px;border-radius:12px;font-size:1.15rem;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--mist);color:var(--mid);
+}
+.honor.gold .h-icon{background:#fff6d6;color:#c79100}
+.honor.hot .h-icon{background:#fff1ea;color:var(--accent)}
+.honor .h-year{font-family:var(--font-mono);font-size:.78rem;color:var(--grey);flex:0 0 70px}
+.honor .h-text{font-size:.95rem;color:var(--ink);font-weight:500;line-height:1.55}
+.honor .h-text small{display:block;color:var(--grey);font-weight:400;font-size:.8rem}
+
+/* ============ Contact ============ */
+#contact{
+  background:linear-gradient(155deg,var(--deep) 0%,var(--mid) 55%,var(--sky) 100%);
+  position:relative;overflow:hidden;
+}
+#contact::before{
+  content:'';position:absolute;width:540px;height:540px;border-radius:50%;
+  border:1.5px dashed rgba(255,255,255,.18);top:-200px;right:-180px;
+}
+#contact::after{
+  content:'';position:absolute;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,196,0,.18),transparent 70%);bottom:-90px;left:-60px;
+}
+#contact .section-head h2{color:#fff}
+#contact .section-head .eyebrow{color:var(--pale)}
+#contact .section-head p{color:rgba(255,255,255,.78)}
+.contact-grid{
+  position:relative;z-index:2;max-width:860px;margin:0 auto 40px;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
+}
+@media (max-width:680px){.contact-grid{grid-template-columns:1fr}}
+.contact-item{
+  display:flex;align-items:center;gap:16px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:14px;padding:20px 24px;color:#fff;text-decoration:none;
+  backdrop-filter:blur(6px);transition:background .3s,transform .3s;
+}
+.contact-item:hover{background:rgba(255,255,255,.2);transform:translateY(-4px)}
+.contact-item i{
+  width:44px;height:44px;flex:0 0 44px;border-radius:12px;
+  background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;
+}
+.contact-item span{font-size:.92rem;word-break:break-all}
+.contact-item small{display:block;font-size:.72rem;opacity:.7;font-family:var(--font-mono);letter-spacing:1px}
+.contact-cta{position:relative;z-index:2;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-white{background:#fff;color:var(--mid);box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.btn-white:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.28)}
+.btn-amber{background:linear-gradient(135deg,var(--accent),#ff8f5e);color:#fff;box-shadow:0 10px 26px rgba(255,107,53,.4)}
+.btn-amber:hover{transform:translateY(-4px)}
+
+/* ============ Footer ============ */
+footer{
+  background:#0a3d8f;color:rgba(255,255,255,.75);
+  text-align:center;padding:34px 6%;font-size:.86rem;
+}
+footer b{color:#fff}
+footer .sub{font-size:.76rem;opacity:.65;margin-top:6px;font-family:var(--font-mono)}
+footer .heart{color:var(--accent)}
+
+/* ============ Reduced motion ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  .reveal{opacity:1;transform:none}
+  body{cursor:auto}
+  .cursor-dot,.cursor-ring,.trail-dot{display:none}
+}
+</style>
+<style id="language-fit">
+/* Bilingual label and line wrapping for narrow screens. */
+#language{font:600 .9rem var(--font-body);background:transparent;color:var(--mid);border:0;min-width:44px;padding:9px 4px;white-space:nowrap}
+@media(max-width:1020px) and (min-width:881px){.nav-links a{padding-inline:8px}}
+@media(max-width:880px){#language{margin-left:auto;margin-right:14px;order:1}.hamburger{order:2}}
+@media(max-width:440px){
+  #t-problem>div>div{min-width:0!important;flex-basis:100%!important}
+  .pub,.h-text,.flow-note,.thesis-list li span{overflow-wrap:anywhere}
+  .honor{gap:10px;padding-inline:14px}
+  .honor .h-year{flex-basis:54px}
+  .tcard{padding-inline:18px}
+  .hero-content{min-width:0}
+  .stat{flex:1 1 calc(50% - 8px);padding-inline:12px}
+}
+@media(max-width:360px){html:lang(en) .hero h1{font-size:10.8vw}}
+@media(max-width:500px){.thesis-tab{padding-inline:12px;flex:0 1 calc(50% - 5px);text-align:center}}
+@media(min-width:761px) and (max-width:1040px){.flow-diagram{gap:8px}.flow-node{min-width:0;flex-basis:0;padding-inline:7px}}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <a class="logo" href="#top">
+    <span class="logo-mark">EC</span>
+    <span class="logo-text"><b>Eric Chen</b><span>KUAN-YEN CHEN</span></span>
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#thesis">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button type="button" lang="zh-TW" id="language" aria-label="切換至繁體中文">中文</button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <canvas id="particles"></canvas>
+  <div class="hero-deco deco-1" data-parallax="0.18"></div>
+  <div class="hero-deco deco-2" data-parallax="-0.12"></div>
+  <div class="hero-deco deco-3" data-parallax="0.25"></div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="eyebrow">NCKU CSIE · M.S. · IIR LAB</div>
+      <h1>Kuan-Yen Chen<span class="en">Eric Chen · 陳冠言</span></h1>
+      <div class="typewriter-wrap"><span class="typewriter" id="typewriter"></span></div>
+      <p class="hero-tagline">I work on computer vision and generative AI. For my thesis, I used <strong>flow matching</strong> to restore compressed images.</p>
+      <p class="hero-tagline-en">If an image looks clearer to us, is it easier for a model to interpret?</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#contact"><i class="fas fa-paper-plane"></i> Contact me</a>
+        <a class="btn btn-outline" href="https://github.com/Azure0413" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+        <a class="btn btn-ghost" href="#thesis"><i class="fas fa-flask"></i> My thesis</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-ic"><i class="fas fa-clock-rotate-left"></i></span><b>5<sup>+</sup> years</b><span>ML / DL</span></div>
+        <div class="stat"><span class="stat-ic"><i class="fas fa-trophy"></i></span><b>Awards</b><span>Competitions</span></div>
+        <div class="stat"><span class="stat-ic"><i class="fas fa-file-lines"></i></span><b>Papers</b><span>Journal &amp; conference</span></div>
+        <div class="stat"><span class="stat-ic"><i class="fas fa-diagram-project"></i></span><b>Full stack</b><span>Web &amp; AI apps</span></div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-ring"></div>
+      <img src="photo.svg" alt="Kuan-Yen (Eric) Chen">
+    </div>
+  </div>
+</header>
+
+<!-- wave divider -->
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,50 C240,95 420,5 720,42 C1020,80 1200,15 1440,55 L1440,90 L0,90 Z" fill="#f6faff"/>
+  <path d="M0,62 C260,100 480,28 760,55 C1060,84 1260,35 1440,68 L1440,90 L0,90 Z" fill="rgba(144,202,249,.25)"/>
+</svg>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" style="background:var(--whisper);padding-top:70px">
+  <div class="section-head reveal">
+    <div class="eyebrow">PROFILE</div>
+    <h2>About me</h2>
+    <p>From transportation science to computer vision</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I’m <strong>Kuan-Yen (Eric) Chen</strong>. I earned my M.S. in Computer Science and Information Engineering at National Cheng Kung University (NCKU) in July 2026. I worked in the <strong>Intelligent Information Retrieval Lab (IIR Lab)</strong> under <strong>Prof. Jung-Hsien Chiang</strong>.</p>
+      <p>My work on <strong>flow matching for inverse problems</strong> focused on recovering detail from <strong>heavily compressed images</strong>. I developed <strong>FDIR</strong> to reconstruct the structure of a scene first, then refine individual pixels. I measured how closely each result matched the original and tested whether restoration helped with segmentation, object detection, and image retrieval.</p>
+      <p>I also study <strong>how language models handle errors</strong>. In our preprint, The Self-Correction Illusion, we tested whether a model is more likely to catch a mistake when the same words come from a different speaker. My work in <strong>full-stack development</strong> and <strong>medical AI</strong> includes a dialysis risk monitoring system for NCKU Hospital. My team won the <strong>Grand Prize at GenAI Stars</strong> for a database assistant that turns everyday language into SQL.</p>
+      <p>I started in transportation science at NCKU, where I graduated fifth in my class. My undergraduate research on highway crashes led to a paper in the <em>Journal of Advanced Transportation</em>. I then spent a year in the civil engineering graduate program at National Taiwan University before returning to NCKU to study computer science.</p>
+    </div>
+    <aside class="about-side reveal">
+      <h3><i class="fas fa-compass" style="margin-right:8px"></i>Research Interests</h3>
+      <div class="interest-tags">
+        <span class="itag">Computer Vision</span>
+        <span class="itag">Generative AI</span>
+        <span class="itag">Flow Matching</span>
+        <span class="itag">Diffusion Models</span>
+        <span class="itag">Medical AI</span>
+        <span class="itag">LLM Fine-tuning</span>
+        <span class="itag">Full-Stack Dev</span>
+      </div>
+      <h3><i class="fas fa-id-card" style="margin-right:8px"></i>Quick Facts</h3>
+      <div class="about-fact"><i class="fas fa-graduation-cap"></i>M.S. in CSIE, NCKU · 2026</div>
+      <div class="about-fact"><i class="fas fa-flask"></i>IIR Lab · Prof. Jung-Hsien Chiang</div>
+      <div class="about-fact"><i class="fas fa-location-dot"></i>Taipei, Taiwan</div>
+      <div class="about-fact"><i class="fas fa-language"></i>TOEIC 865 · Gold Certificate</div>
+      <div class="about-fact"><i class="fab fa-github"></i>github.com/Azure0413</div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education">
+  <div class="section-head reveal">
+    <div class="eyebrow">ACADEMIC BACKGROUND</div>
+    <h2>Education</h2>
+    <p>2019–2026 · National Cheng Kung University and National Taiwan University</p>
+  </div>
+  <div class="timeline">
+    <div class="tcard reveal">
+      <div class="tcard-head">
+        <h3>National Cheng Kung University<small>M.S. in Computer Science and Information Engineering</small></h3>
+        <span class="date-pill">Sep 2024 – Jul 2026</span>
+      </div>
+      <p class="role"><i class="fas fa-flask" style="margin-right:6px"></i>IIR Lab · Advised by Prof. Jung-Hsien Chiang</p>
+      <ul>
+        <li><strong>Research areas</strong> · Flow matching, inverse problems, image restoration, and computer vision</li>
+        <li><strong>Master’s thesis</strong> · Flow-Guided Efficient Dual-Stage Image Restoration Balancing Fidelity and Human-to-Machine Preference for Lossy Compression</li>
+        <li><strong>Lab projects</strong> · Maintained a dialysis risk prediction and patient management system with NCKU Hospital’s nephrology team. Contributed to a national smart hospital initiative for older adults.</li>
+      </ul>
+      <div class="pub">
+        <i class="fas fa-file-lines" style="color:#c79100;margin-right:8px"></i>
+        <strong>First-author preprint</strong> · Chen, K.-Y., Su, F.-Y., Lin, S.-Y., Li, B., &amp; Chiang, J.-H. (2026). The Self-Correction Illusion: Role Relabeling Gates Explicit Error Flagging in Large Language Models.
+        <a href="https://arxiv.org/abs/2606.05976" target="_blank" rel="noopener">arXiv:2606.05976</a>
+      </div>
+      <div><span class="tag">Flow Matching</span><span class="tag">Computer Vision</span><span class="tag">Generative AI</span><span class="tag">LLM Agents</span><span class="tag hot">Medical AI</span></div>
+    </div>
+
+    <div class="tcard reveal">
+      <div class="tcard-head">
+        <h3>National Taiwan University<small>Graduate coursework in Civil Engineering</small></h3>
+        <span class="date-pill">Sep 2023 – Aug 2024</span>
+      </div>
+      <p class="role"><i class="fas fa-star" style="margin-right:6px"></i>GPA 4.09 / 4.30</p>
+      <ul>
+        <li>Studied computer vision, artificial intelligence, and cloud-native development. My coursework included an application development project with TSMC and a video compression challenge with MediaTek, where I placed first.</li>
+        <li>I took a leave of absence from the program to pursue a master’s degree in computer science at NCKU.</li>
+      </ul>
+      <div><span class="tag">Computer Vision</span><span class="tag">AI</span><span class="tag">Cloud Native</span></div>
+    </div>
+
+    <div class="tcard reveal">
+      <div class="tcard-head">
+        <h3>National Cheng Kung University<small>B.S. in Transportation and Communication Management Science</small></h3>
+        <span class="date-pill">Sep 2019 – Jun 2023</span>
+      </div>
+      <p class="role"><i class="fas fa-trophy" style="margin-right:6px"></i>Class rank 5 · GPA 3.96 · 174 credits completed, 128 required</p>
+      <ul>
+        <li><strong>Undergraduate research</strong> · With Prof. P. C. Lin, I studied what contributes to atypical highway crashes and built models to predict their severity. The National Science and Technology Council (NSTC) funded the project.</li>
+        <li><strong>Scholarship</strong> · Far Eastern Electronic Toll Collection ITS Scholarship for students in the top 20% of their class</li>
+        <li><strong>Student groups</strong> · Google Developer Student Club, Data Analytics Club, and Piano Club</li>
+        <li>Completed the required coursework for the computer science minor, including Database Systems (97), Operating Systems (95), Introductory Programming (95), Dynamic Web Development (92), and Natural Language Processing (92).</li>
+      </ul>
+      <div class="pub">
+        <i class="fas fa-book-open" style="color:#c79100;margin-right:8px"></i>
+        <strong>Journal article</strong> · Lin, P. C., <strong>Chen, K. Y.</strong>, &amp; Wang, J. (2025). <a href="https://doi.org/10.1155/atr/8468192" target="_blank" rel="noopener">Predicting Accident Severity on Taiwan Highways Using Machine Learning and Electronic Toll Collection (ETC) Data</a>. <em>Journal of Advanced Transportation</em>, 2025(1), 8468192.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THESIS ============ -->
+<section id="thesis">
+  <div class="section-head reveal">
+    <div class="eyebrow">MASTER’S THESIS</div>
+    <h2>FDIR Image Restoration</h2>
+    <p>Flow-Guided Efficient Dual-Stage Image Restoration Balancing Fidelity and Human-to-Machine Preference for Lossy Compression</p>
+  </div>
+  <div class="thesis-box reveal">
+    <div class="thesis-tabs">
+      <div class="thesis-tab active" data-tab="t-problem">Problem</div>
+      <div class="thesis-tab" data-tab="t-arch">Method</div>
+      <div class="thesis-tab" data-tab="t-metric">Evaluation</div>
+      <div class="thesis-tab" data-tab="t-tech">Results</div>
+    </div>
+
+    <div id="t-problem" class="thesis-content active">
+      <div style="display:flex;gap:30px;flex-wrap:wrap;align-items:center">
+        <div style="flex:1.4;min-width:280px">
+          <h4 style="color:var(--deep);font-size:1.1rem;margin-bottom:14px">What does compression take away?</h4>
+          <p style="color:var(--ink-soft);font-size:.96rem;margin-bottom:14px">JPEG and WebP can leave visible blocks, halos around edges, and patches of uneven color. These artifacts can obscure an object’s outline or change the features a model uses to match two images.</p>
+          <p style="color:var(--ink-soft);font-size:.96rem"><strong style="color:var(--ink)">The challenge is to recover actual detail. </strong>A model can smooth away fine edges or invent convincing textures. Both can hurt recognition. <strong style="color:var(--accent)">I designed FDIR to recover structure first, then use the compressed input to refine the details.</strong></p>
+        </div>
+        <div style="flex:1;min-width:240px;background:var(--whisper);border:2px dashed var(--pale);border-radius:16px;padding:28px;text-align:center">
+          <i class="fas fa-compress-arrows-alt" style="font-size:2.6rem;color:var(--accent);margin-bottom:12px"></i>
+          <h5 style="color:var(--ink);margin-bottom:4px">Lossy compression</h5>
+          <p style="font-size:.84rem;color:var(--grey)">Blocking · Ringing · Lost texture<br>↓<br>Harder to see and recognize details</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="t-arch" class="thesis-content">
+      <div class="flow-diagram">
+        <div class="flow-node">
+          <i class="fas fa-file-image"></i>
+          <h4>Input x<sub>deg</sub></h4>
+          <p>Compressed image<br>(JPEG / WebP)</p>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-angles-right"></i></div>
+        <div class="flow-node stage">
+          <i class="fas fa-wind"></i>
+          <h4>Stage 1 · QO-Flow</h4>
+          <p>SD3 with LoRA<br>One latent flow step<br><strong>Recover structure</strong></p>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-angles-right"></i></div>
+        <div class="flow-node stage">
+          <i class="fas fa-wand-magic-sparkles"></i>
+          <h4>Stage 2 · FCDR</h4>
+          <p>Dual-input U-Net<br>Pixel residuals<br><strong>Refine details</strong></p>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-angles-right"></i></div>
+        <div class="flow-node">
+          <i class="fas fa-circle-check" style="color:var(--accent)"></i>
+          <h4>Output x̂</h4>
+          <p>Restored image<br>For people and models</p>
+        </div>
+      </div>
+      <div class="flow-note">
+        <strong>How the stages work together. </strong>Quality-Guided One-Step Flow Matching (QO-Flow) uses the compression quality factor to guide a single step in latent space. Flow-Conditioned Detail Refinement (FCDR) takes both that estimate and the compressed image. Its U-Net predicts a correction and adds it to the compressed pixels, preserving the details that survived compression.
+      </div>
+    </div>
+
+    <div id="t-metric" class="thesis-content">
+      <h4 style="color:var(--deep);text-align:center;font-size:1.1rem;margin-bottom:8px">Three ways to evaluate a restored image</h4>
+      <p style="text-align:center;color:var(--grey);font-size:.92rem">I compared each result with the original and tested how 12 vision models used the restored images.</p>
+      <div class="tri-grid">
+        <div class="tri-card tri-1">
+          <i class="fas fa-chart-line"></i>
+          <h5>Fidelity</h5>
+          <span class="metric">PSNR · SSIM</span>
+          <p>How closely do the pixels and structures match the original?</p>
+        </div>
+        <div class="tri-card tri-2">
+          <i class="fas fa-eye"></i>
+          <h5>Perceptual quality</h5>
+          <span class="metric">LPIPS · FID</span>
+          <p>How closely do the restored images match the originals in visual features and overall distribution?</p>
+        </div>
+        <div class="tri-card tri-3">
+          <i class="fas fa-robot"></i>
+          <h5>Machine preference</h5>
+          <span class="metric">mIoU · Dice · mAP · Top-1</span>
+          <p>Does restoration help segmentation, object detection, or image retrieval?</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="t-tech" class="thesis-content">
+      <ul class="thesis-list">
+        <li><i class="fas fa-bolt"></i><span><strong>Inference speed. </strong>FDIR uses two forward passes, one per stage. A 256 × 256 image took 47.41 ms on average over 100 runs on an NVIDIA RTX 4090.</span></li>
+        <li><i class="fas fa-cube"></i><span><strong>Training data. </strong>I trained FDIR on 3,450 DF2K images, using 800 from DIV2K and 2,650 from Flickr2K. I adapted the pretrained SD3 model with LoRA and trained the refinement network from scratch.</span></li>
+        <li><i class="fas fa-sliders"></i><span><strong>JPEG restoration. </strong>At quality factors 1 and 5, FDIR achieved the highest PSNR and SSIM among the tested methods on LIVE1 and DIV2K-Val. At QF 5 on DIV2K-Val, PSNR rose from 24.20 to 26.56 dB and LPIPS fell from 0.446 to 0.317.</span></li>
+        <li><i class="fas fa-link"></i><span><strong>WebP restoration. </strong>At QF 5 on DIV2K-Val, FDIR raised PSNR from 28.41 to 30.03 dB and SSIM from 0.803 to 0.847.</span></li>
+        <li><i class="fas fa-scale-balanced"></i><span><strong>Downstream tasks. </strong>At JPEG QF 20, COCO detection improved from 44.87 to 52.36 mAP. At QF 30, ImageNet retrieval accuracy slipped from 74.89% to 74.78%. The effect of restoration depended on the task.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" style="background:#fff">
+  <div class="section-head reveal">
+    <div class="eyebrow">SELECTED WORK</div>
+    <h2>Projects &amp; competitions</h2>
+    <p>Research, clinical software, and engineering projects</p>
+  </div>
+  <div class="projects-grid">
+
+    <div class="pcard featured tilt reveal">
+      <span class="badge">🏆 Grand Prize</span>
+      <div class="p-icon"><i class="fas fa-database"></i></div>
+      <h3>GenDB · A natural language database assistant</h3>
+      <div class="prole">NSTC GenAI Stars · Oct 2024 · Full-stack development and machine learning</div>
+      <p class="desc">Our team used <strong>ORPO and LoRA</strong> to fine-tune Llama 3 for SQL generation. GenDB lets users describe their data, design a schema, generate an entity–relationship diagram, and update records without writing SQL. We built the interface in React and connected it to a Flask backend, MySQL, and the GPT API.</p>
+      <div class="ptags"><span class="tag">LLM Fine-tuning</span><span class="tag">LoRA / ORPO</span><span class="tag">React</span><span class="tag">Flask</span><span class="tag">MySQL</span></div>
+      <a class="plink" href="https://genaistars.org.tw/award/hackathon/15" target="_blank" rel="noopener">View award entry <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="pcard tilt reveal">
+      <span class="badge blue">Clinical use</span>
+      <div class="p-icon"><i class="fas fa-heart-pulse"></i></div>
+      <h3>Predicting low blood pressure during dialysis</h3>
+      <div class="prole">NCKU Hospital · Nephrology</div>
+      <p class="desc">I trained a sequence model to predict intradialytic hypotension (IDH). Working with the nephrology team, I built a Django application for entering treatment records, monitoring patients in real time, and displaying risk alerts.</p>
+      <div class="ptags"><span class="tag">PyTorch</span><span class="tag">Django</span><span class="tag">Sequential Model</span><span class="tag hot">Clinical ML</span></div>
+      <a class="plink" href="https://github.com/Azure0413-project/IDH" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="pcard tilt reveal">
+      <span class="badge gold">🥇 1st Place</span>
+      <div class="p-icon"><i class="fas fa-video"></i></div>
+      <h3>Global motion compensation for video compression</h3>
+      <div class="prole">NTU Electrical Engineering × MediaTek · 2024</div>
+      <p class="desc">The challenge was to choose 12 transformations from more than 1,000 candidates. I filtered homographies, ranked the remaining candidates, and refined the best combinations locally to align video frames. My solution ranked first on the course leaderboard.</p>
+      <div class="ptags"><span class="tag">Computer Vision</span><span class="tag">Video Compression</span><span class="tag">OpenCV</span></div>
+      <a class="plink" href="https://github.com/Azure0413/computer-vision-112-NTU" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="pcard tilt reveal">
+      <span class="badge gold">📝 Journal article</span>
+      <div class="p-icon"><i class="fas fa-road"></i></div>
+      <h3>Predicting crash severity on Taiwan’s highways</h3>
+      <div class="prole">Journal of Advanced Transportation (Wiley, 2025)</div>
+      <p class="desc">We combined electronic toll records with data on weather, lighting, time of day, location, and vehicle type. We used LASSO, random forests, XGBoost, SMOTE, and Apriori to study crash patterns and predict severity. The prediction model achieved an F1 score of 0.90.</p>
+      <div class="ptags"><span class="tag">XGBoost</span><span class="tag">LASSO</span><span class="tag">SMOTE</span><span class="tag">Apriori</span></div>
+      <a class="plink" href="https://doi.org/10.1155/atr/8468192" target="_blank" rel="noopener">Read the paper <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="pcard tilt reveal">
+      <span class="badge gold">📄 First author</span>
+      <div class="p-icon"><i class="fas fa-robot"></i></div>
+      <h3>The Self-Correction Illusion</h3>
+      <div class="prole">arXiv preprint · 2026 · AI and computational linguistics</div>
+      <p class="desc">We presented language models with the same incorrect claim, changing only the <strong>message role</strong>. When we attributed the claim to an external source, the models flagged the error significantly more often in 10 of 12 model–domain combinations.</p>
+      <div class="ptags"><span class="tag">LLM Agents</span><span class="tag">Self-Correction</span><span class="tag">Prompt Structure</span><span class="tag">Reasoning</span></div>
+      <a class="plink" href="https://arxiv.org/abs/2606.05976" target="_blank" rel="noopener">arXiv:2606.05976 <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="pcard tilt reveal">
+      <div class="p-icon"><i class="fas fa-utensils"></i></div>
+      <h3>Visual restaurant search</h3>
+      <div class="prole">IIR Lab · Generative AI</div>
+      <p class="desc">A diner describes a meal. The system uses <strong>retrieval-augmented generation and query rewriting</strong> to interpret the request, then generates a reference image with a diffusion model. A Django application compares that image with local restaurant photos to find similar dishes.</p>
+      <div class="ptags"><span class="tag">RAG</span><span class="tag">Diffusion Model</span><span class="tag">Image Retrieval</span><span class="tag">Django</span></div>
+      <a class="plink" href="https://github.com/Azure0413-project/IIR_Project_0" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="pcard tilt reveal">
+      <div class="p-icon"><i class="fas fa-stethoscope"></i></div>
+      <h3>Medical question answering</h3>
+      <div class="prole">NCKU · Language models</div>
+      <p class="desc">I combined <strong>ORPO with LoRA</strong> to fine-tune a language model on medical examples. I tested prompts for step-by-step reasoning and built a Flask interface for asking questions about clinical cases.</p>
+      <div class="ptags"><span class="tag">LLM</span><span class="tag">LoRA / ORPO</span><span class="tag">CoT Prompting</span><span class="tag hot">Medical AI</span></div>
+      <a class="plink" href="https://github.com/Azure0413/Medical_Diagnosis_LLM" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="pcard tilt reveal">
+      <div class="p-icon"><i class="fas fa-x-ray"></i></div>
+      <h3>Hand fracture detection in X-rays</h3>
+      <div class="prole">NCKU · Image processing</div>
+      <p class="desc">I used <strong>YOLOv8 with oriented bounding boxes</strong> to locate fractures at different angles. I built an interface for uploading, preprocessing, annotating, and evaluating X-rays. The model achieved about 90% accuracy and an IoU above 0.7.</p>
+      <div class="ptags"><span class="tag">YOLOv8</span><span class="tag">OBB</span><span class="tag">Medical Imaging</span></div>
+      <a class="plink" href="https://github.com/Azure0413/NCKU_Image_Processing" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="pcard tilt reveal">
+      <div class="p-icon"><i class="fas fa-mobile-screen"></i></div>
+      <h3>Meal ordering platform</h3>
+      <div class="prole">NTU × TSMC · Cloud-native development</div>
+      <p class="desc">I built ordering features for diners and vendors across 15 sites, including menus, carts, order tracking, and reviews. The React frontend used a REST API built with Express and Node.js. I used Sequelize with MySQL and wrote unit tests in Jest.</p>
+      <div class="ptags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">JEST</span></div>
+      <a class="plink" href="https://github.com/Azure0413/MealOrderAPP" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="pcard tilt reveal">
+      <div class="p-icon"><i class="fas fa-microchip"></i></div>
+      <h3>YOLOv2 acceleration on the PYNQ-Z2</h3>
+      <div class="prole">NCKU · Deep learning hardware</div>
+      <p class="desc">I implemented a YOLOv2 accelerator on an FPGA. I used AXI4 for DRAM transfers, rearranged weights in memory, and alternated between two on-chip buffers so that data loading and computation could overlap.</p>
+      <div class="ptags"><span class="tag">Verilog</span><span class="tag">FPGA</span><span class="tag">AXI4</span><span class="tag">HW/SW Co-design</span></div>
+      <a class="plink" href="https://github.com/Azure0413/NCKU_DL_IC-Design/tree/main/Final_Project" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="section-head reveal">
+    <div class="eyebrow">INDUSTRY EXPERIENCE</div>
+    <h2>Internships</h2>
+    <p>Software development and data analysis</p>
+  </div>
+  <div class="exp-wrap">
+    <div class="exp-card reveal">
+      <div class="exp-head">
+        <div>
+          <h3>Taiwan Mobile</h3>
+          <span class="role">IT Intern · Systems development and architecture · Taipei</span>
+        </div>
+        <span class="date-pill">Jul – Oct 2023</span>
+      </div>
+      <ul>
+        <li>Built components for an internal low-code platform with <strong>Spring Boot, MongoDB, Drools, and Maven</strong> so teams could create their own applications.</li>
+        <li>Worked on the internal search engine with the goal of making searches <strong>20% faster.</strong></li>
+        <li>Contributed to database design, reusable components, and backend microservices throughout the software development cycle.</li>
+      </ul>
+      <div><span class="tag">Java Spring Boot</span><span class="tag">MongoDB</span><span class="tag">Drools</span><span class="tag">System Architecture</span></div>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-head">
+        <div>
+          <h3>KDAN Mobile</h3>
+          <span class="role">Data Analysis Intern · Tainan</span>
+        </div>
+        <span class="date-pill">Apr – Jun 2022</span>
+      </div>
+      <ul>
+        <li>Analyzed marketing email data with <strong>XGBoost, LDA, and SVMs</strong> to predict which subscribers were likely to opt out.</li>
+        <li>Used <strong>BERT</strong> to classify email subject lines and identify patterns associated with spam reports.</li>
+        <li>Used SMOTE to address class imbalance. The project aimed to reduce unsubscribes and spam reports by about <strong>50%.</strong></li>
+      </ul>
+      <div><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">BERT</span><span class="tag">SMOTE</span><span class="tag">Sklearn</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" style="background:#fff">
+  <div class="section-head reveal">
+    <div class="eyebrow">TOOLKIT</div>
+    <h2>Technical skills</h2>
+    <p>5+ years of experience in machine learning, deep learning, and full-stack development</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <h3><i class="fas fa-brain"></i>AI &amp; machine learning</h3>
+      <div class="skill-item"><div class="skill-label"><span>PyTorch</span><b>95%</b></div><div class="skill-bar"><div class="skill-fill" data-w="95"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Computer vision (OpenCV / YOLO)</span><b>90%</b></div><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>scikit-learn / TensorFlow</span><b>90%</b></div><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Flow Matching / Diffusion Models</span><b>85%</b></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>LLM fine-tuning (LoRA / ORPO)</span><b>85%</b></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+    </div>
+    <div class="skill-group reveal">
+      <h3><i class="fas fa-code"></i>Programming languages</h3>
+      <div class="skill-item"><div class="skill-label"><span>Python</span><b>95%</b></div><div class="skill-bar"><div class="skill-fill" data-w="95"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>JavaScript</span><b>85%</b></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>C++</span><b>75%</b></div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Java</span><b>75%</b></div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>SQL</span><b>85%</b></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+    </div>
+    <div class="skill-group reveal">
+      <h3><i class="fas fa-laptop-code"></i>Full-stack development</h3>
+      <div class="skill-item"><div class="skill-label"><span>Django / Flask</span><b>90%</b></div><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>React</span><b>85%</b></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Node.js (Express)</span><b>85%</b></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>MySQL / MongoDB</span><b>85%</b></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+    </div>
+    <div class="skill-group reveal">
+      <h3><i class="fas fa-microchip"></i>Hardware &amp; tools</h3>
+      <div class="skill-item"><div class="skill-label"><span>Git / GitHub / Linux</span><b>92%</b></div><div class="skill-bar"><div class="skill-fill" data-w="92"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Verilog / Vivado / ModelSim</span><b>65%</b></div><div class="skill-bar"><div class="skill-fill" data-w="65"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>RISC-V Architecture</span><b>60%</b></div><div class="skill-bar"><div class="skill-fill" data-w="60"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Docker</span><b>75%</b></div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+    </div>
+  </div>
+  <div class="lang-row reveal">
+    <div class="lang-chip"><i class="fas fa-language"></i><span><b>Mandarin Chinese</b> · Native</span></div>
+    <div class="lang-chip"><i class="fas fa-certificate"></i><span><b>English</b> · TOEIC 865, Gold Certificate</span></div>
+  </div>
+</section>
+
+<!-- ============ HONORS ============ -->
+<section id="honors">
+  <div class="section-head reveal">
+    <div class="eyebrow">RECOGNITION</div>
+    <h2>Honors &amp; awards</h2>
+    <p>Competitions, publications, and scholarships</p>
+  </div>
+  <div class="honors-list">
+    <div class="honor hot reveal">
+      <div class="h-icon"><i class="fas fa-trophy"></i></div>
+      <span class="h-year">2024.10</span>
+      <div class="h-text">NSTC GenAI Stars · <b style="color:var(--accent)">Grand Prize</b><small>GenDB, a generative AI assistant for creating and updating databases</small></div>
+    </div>
+    <div class="honor gold reveal">
+      <div class="h-icon"><i class="fas fa-medal"></i></div>
+      <span class="h-year">2024</span>
+      <div class="h-text">NTU × MediaTek Computer Vision Challenge · <b style="color:#c79100">1st place</b><small>First on the global motion compensation leaderboard</small></div>
+    </div>
+    <div class="honor gold reveal">
+      <div class="h-icon"><i class="fas fa-book-open"></i></div>
+      <span class="h-year">2025</span>
+      <div class="h-text">Journal publication · <i>Journal of Advanced Transportation</i> (Wiley)<small>Predicting accident severity on Taiwan’s highways using machine learning and electronic toll records</small></div>
+    </div>
+    <div class="honor reveal">
+      <div class="h-icon"><i class="fas fa-award"></i></div>
+      <span class="h-year">2024.08</span>
+      <div class="h-text">Tech New Stars · Finalist<small>Third edition · Generative AI services</small></div>
+    </div>
+    <div class="honor reveal">
+      <div class="h-icon"><i class="fas fa-award"></i></div>
+      <span class="h-year">2023.07</span>
+      <div class="h-text">Ministry of Digital Affairs Data Innovation Competition · Top 20<small>YESP · YouBike Extreme Scrum Planning</small></div>
+    </div>
+    <div class="honor reveal">
+      <div class="h-icon"><i class="fas fa-award"></i></div>
+      <span class="h-year">2023.06</span>
+      <div class="h-text">NCKU Innovation and Development Competition · Honorable Mention<small>Predicting MBTI personality types from text with BERT</small></div>
+    </div>
+    <div class="honor reveal">
+      <div class="h-icon"><i class="fas fa-medal"></i></div>
+      <span class="h-year">2022.02</span>
+      <div class="h-text">Ministry of Education Coding-X Competition · <b style="color:var(--mid)">2nd place</b><small>Scooter parking space detection with YOLO</small></div>
+    </div>
+    <div class="honor reveal">
+      <div class="h-icon"><i class="fas fa-graduation-cap"></i></div>
+      <span class="h-year">2022</span>
+      <div class="h-text">Far Eastern Electronic Toll Collection ITS Scholarship<small>Awarded to students in the top 20% of their class</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="section-head reveal">
+    <div class="eyebrow">CONTACT</div>
+    <h2>Get in touch</h2>
+    <p>I welcome conversations about research collaborations and engineering opportunities.</p>
+  </div>
+  <div class="contact-grid reveal">
+    <a class="contact-item" href="mailto:ericchen4411@gmail.com">
+      <i class="fas fa-envelope"></i>
+      <div><small>EMAIL</small><span>ericchen4411@gmail.com</span></div>
+    </a>
+    <a class="contact-item" href="https://github.com/Azure0413" target="_blank" rel="noopener">
+      <i class="fab fa-github"></i>
+      <div><small>GITHUB</small><span>github.com/Azure0413</span></div>
+    </a>
+    <a class="contact-item" href="https://www.linkedin.com/in/azure0413" target="_blank" rel="noopener">
+      <i class="fab fa-linkedin-in"></i>
+      <div><small>LINKEDIN</small><span>linkedin.com/in/azure0413</span></div>
+    </a>
+    <div class="contact-item">
+      <i class="fas fa-location-dot"></i>
+      <div><small>LOCATION</small><span>Taipei, Taiwan (R.O.C.)</span></div>
+    </div>
+  </div>
+  <div class="contact-cta reveal">
+    <a class="btn btn-white" href="mailto:ericchen4411@gmail.com"><i class="fas fa-paper-plane"></i> Email me</a>
+    <a class="btn btn-amber" href="https://github.com/Azure0413" target="_blank" rel="noopener"><i class="fab fa-github"></i> View GitHub</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <b>Kuan-Yen Chen (Eric)</b>. All rights reserved.</p>
+  <p>M.S. in Computer Science and Information Engineering · NCKU · IIR Lab</p>
+  <p class="sub">Built with <span class="heart">❤</span> and Flow Matching</p>
+</footer>
+
+<script>
+/* ================== Utilities ================== */
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+/* ================== Custom Cursor (ukiyo-e flow trail) ================== */
+if (finePointer && !prefersReduced) {
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  const TRAIL = 8;
+  const trails = [];
+  for (let i = 0; i < TRAIL; i++) {
+    const t = document.createElement('div');
+    t.className = 'trail-dot';
+    document.body.appendChild(t);
+    trails.push({ el: t, x: innerWidth / 2, y: innerHeight / 2 });
+  }
+  let mx = innerWidth / 2, my = innerHeight / 2;
+  let rx = mx, ry = my;
+
+  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+  function loopCursor() {
+    dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+    let px = mx, py = my;
+    trails.forEach((t, i) => {
+      const ease = 0.32 - i * 0.028;
+      t.x += (px - t.x) * ease;
+      t.y += (py - t.y) * ease;
+      // slight sinusoidal drift = wave/flow feel
+      const wob = Math.sin(Date.now() / 240 + i * 1.1) * (i * 0.9);
+      t.el.style.transform = `translate(${t.x}px,${t.y + wob}px) translate(-50%,-50%)`;
+      t.el.style.opacity = (1 - i / TRAIL) * 0.75;
+      px = t.x; py = t.y;
+    });
+    requestAnimationFrame(loopCursor);
+  }
+  loopCursor();
+
+  // hover grow
+  const hoverables = 'a, button, .thesis-tab, .pcard, .itag, .honor';
+  document.addEventListener('mouseover', e => {
+    if (e.target.closest(hoverables)) ring.classList.add('is-hover');
+  });
+  document.addEventListener('mouseout', e => {
+    if (e.target.closest(hoverables)) ring.classList.remove('is-hover');
+  });
+
+  // click ripple
+  addEventListener('mousedown', e => {
+    const r = document.createElement('div');
+    r.className = 'ripple';
+    r.style.left = e.clientX + 'px';
+    r.style.top = e.clientY + 'px';
+    document.body.appendChild(r);
+    setTimeout(() => r.remove(), 750);
+  });
+}
+
+/* ================== Nav ================== */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', scrollY > 100);
+}, { passive: true });
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => navLinks.classList.remove('open'))
+);
+
+/* ================== Hero particles ================== */
+(function () {
+  const canvas = document.getElementById('particles');
+  if (!canvas || prefersReduced) return;
+  const ctx = canvas.getContext('2d');
+  const hero = canvas.parentElement;
+  let W, H, parts = [];
+  const N = innerWidth < 700 ? 55 : 110;
+  const LINK = 145, REPEL = 120;
+  const mouse = { x: -9999, y: -9999 };
+
+  function resize() {
+    W = canvas.width = hero.offsetWidth;
+    H = canvas.height = hero.offsetHeight;
+  }
+  resize();
+  addEventListener('resize', resize);
+
+  hero.addEventListener('mousemove', e => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+  });
+  hero.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
+
+  for (let i = 0; i < N; i++) {
+    parts.push({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 2.2 + 1
+    });
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of parts) {
+      // mouse repulsion
+      const dx = p.x - mouse.x, dy = p.y - mouse.y;
+      const d = Math.hypot(dx, dy);
+      if (d < REPEL && d > 0.1) {
+        const f = (REPEL - d) / REPEL * 0.6;
+        p.vx += (dx / d) * f * 0.25;
+        p.vy += (dy / d) * f * 0.25;
+      }
+      p.vx = Math.max(-0.9, Math.min(0.9, p.vx * 0.985));
+      p.vy = Math.max(-0.9, Math.min(0.9, p.vy * 0.985));
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      p.x = Math.max(0, Math.min(W, p.x));
+      p.y = Math.max(0, Math.min(H, p.y));
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(66,165,245,.55)';
+      ctx.fill();
+    }
+    // links
+    for (let i = 0; i < parts.length; i++) {
+      for (let j = i + 1; j < parts.length; j++) {
+        const a = parts[i], b = parts[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < LINK) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(25,118,210,${(1 - d / LINK) * 0.22})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ================== Typewriter ================== */
+(function () {
+  const el = document.getElementById('typewriter');
+  const roles = [
+    'Computer Vision Researcher',
+    'Generative AI Developer',
+    'Flow Matching Specialist',
+    'Full-Stack Engineer',
+    'ML / DL Practitioner'
+  ];
+  let ri = 0, ci = 0, deleting = false;
+  function tick() {
+    const word = roles[ri];
+    if (!deleting) {
+      el.textContent = word.slice(0, ++ci);
+      if (ci === word.length) { deleting = true; return setTimeout(tick, 1500); }
+      setTimeout(tick, 70);
+    } else {
+      el.textContent = word.slice(0, --ci);
+      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; return setTimeout(tick, 350); }
+      setTimeout(tick, 38);
+    }
+  }
+  setTimeout(tick, 600);
+})();
+
+/* ================== Scroll reveal w/ stagger ================== */
+const io = new IntersectionObserver((entries, obs) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      const siblings = [...en.target.parentElement.querySelectorAll(':scope > .reveal')];
+      const idx = Math.max(0, siblings.indexOf(en.target));
+      setTimeout(() => en.target.classList.add('visible'), idx * 80);
+      obs.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ================== Counter-up ================== */
+const counterIO = new IntersectionObserver((entries, obs) => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    const target = +el.dataset.target;
+    const dur = 1400, t0 = performance.now();
+    (function step(t) {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+    obs.unobserve(el);
+  });
+}, { threshold: 0.6 });
+document.querySelectorAll('.count').forEach(el => counterIO.observe(el));
+
+/* ================== Skill bars ================== */
+const barIO = new IntersectionObserver((entries, obs) => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.querySelectorAll('.skill-fill').forEach((f, i) => {
+      setTimeout(() => f.style.width = f.dataset.w + '%', i * 120);
+    });
+    obs.unobserve(en.target);
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.skill-group').forEach(g => barIO.observe(g));
+
+/* ================== 3D tilt + glare ================== */
+if (finePointer && !prefersReduced) {
+  document.querySelectorAll('.tilt').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      const rx = (y - 0.5) * -8;
+      const ry = (x - 0.5) * 8;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      card.style.setProperty('--gx', (x * 100) + '%');
+      card.style.setProperty('--gy', (y * 100) + '%');
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(900px) rotateX(0) rotateY(0)';
+    });
+  });
+}
+
+/* ================== Parallax (hero decorations) ================== */
+if (!prefersReduced) {
+  const decos = document.querySelectorAll('[data-parallax]');
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    decos.forEach(d => {
+      d.style.transform = `translateY(${y * +d.dataset.parallax}px)`;
+    });
+  }, { passive: true });
+}
+
+/* ================== Thesis tabs ================== */
+document.querySelectorAll('.thesis-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.thesis-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.thesis-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+</script>
+<script id="language-copy">
+/* Only text nodes change. Existing cards, tabs and effects stay mounted. */
+(() => {
+  const dictionary = {
+    "Eric Chen": "陳冠言",
+    "About": "關於我",
+    "Education": "教育背景",
+    "Research": "論文研究",
+    "Projects": "作品集",
+    "Experience": "實習經歷",
+    "Skills": "技術能力",
+    "Contact": "聯繫",
+    "NCKU CSIE · M.S. · IIR LAB": "NCKU CSIE · IIR LAB · M.S. 2026",
+    "Eric Chen · 陳冠言": "Kuan-Yen (Eric) Chen",
+    "Kuan-Yen Chen": "陳冠言",
+    " to restore compressed images.": " 演算法與生成式 AI 在電腦視覺領域的應用研究，致力於打破人類偏好與機器視覺之間的鴻溝。",
+    "flow matching": "Flow Matching",
+    "I work on computer vision and generative AI. For my thesis, I used ": "專注於 ",
+    "If an image looks clearer to us, is it easier for a model to interpret?": "\"Bridging human perception and machine intelligence through Generative AI and Computer Vision research.\"",
+    " Contact me": " 聯繫我",
+    " My thesis": " 研究內容",
+    "ML / DL": "ML / DL 經驗",
+    " years": " 年",
+    "Competitions": "多項獲獎肯定",
+    "Awards": "頂尖競賽",
+    "Journal & conference": "會議 / 期刊發表",
+    "Papers": "學術論文",
+    "Web & AI apps": "研究與全端開發",
+    "Full stack": "多元專案",
+    "PROFILE": "ABOUT ME",
+    "About me": "關於我",
+    "From transportation science to computer vision": "From Transportation Science to AI Research — a cross-domain journey",
+    ".": "。",
+    "Prof. Jung-Hsien Chiang": "蔣榮先教授",
+    " under ": " 進行研究，指導教授為",
+    "Intelligent Information Retrieval Lab (IIR Lab)": "智慧型資訊擷取實驗室（IIR Lab）",
+    ". I earned my M.S. in Computer Science and Information Engineering at National Cheng Kung University (NCKU) in July 2026. I worked in the ": "，2026 年 7 月畢業於國立成功大學資訊工程研究所。碩士期間在",
+    "Kuan-Yen (Eric) Chen": "陳冠言（Eric）",
+    "I’m ": "我是",
+    " to reconstruct the structure of a scene first, then refine individual pixels. I measured how closely each result matched the original and tested whether restoration helped with segmentation, object detection, and image retrieval.": "，從保真度、感知品質和機器偏好三個面向，評估修復後的影像與原圖的差異，以及修復對分割、物件偵測與影像檢索的影響。",
+    ". I developed ": "。碩士論文提出雙階段影像修復框架 ",
+    "heavily compressed images": "有損壓縮影像的高保真修復",
+    " focused on recovering detail from ": " 在影像逆問題上的應用，尤其是",
+    "flow matching for inverse problems": "流匹配（Flow Matching）",
+    "My work on ": "我研究 ",
+    " for a database assistant that turns everyday language into SQL.": "。",
+    "Grand Prize at GenAI Stars": "全國特優",
+    " includes a dialysis risk monitoring system for NCKU Hospital. My team won the ": "方面，我與成大醫院腎臟科合作開發透析中低血壓（IDH）預測系統，並與團隊以資料庫助手 GenDB 獲得國科會 GenAI Stars 競賽",
+    "medical AI": "醫療 AI 應用",
+    " and ": "與",
+    "full-stack development": "生成式 AI 全端系統開發",
+    ". In our preprint, The Self-Correction Illusion, we tested whether a model is more likely to catch a mistake when the same words come from a different speaker. My work in ": "，以第一作者撰寫預印本《The Self-Correction Illusion》，探討訊息角色如何影響語言模型辨識錯誤。在",
+    "how language models handle errors": "LLM Agent 的推理行為",
+    "I also study ": "我也研究 ",
+    ". I then spent a year in the civil engineering graduate program at National Taiwan University before returning to NCKU to study computer science.": " 發表論文。之後進入臺大土木所（GPA 4.09），在修習電腦視覺與人工智慧課程後，決定回到成大攻讀資工碩士。",
+    "I started in transportation science at NCKU, where I graduated fifth in my class. My undergraduate research on highway crashes led to a paper in the ": "我在成大交通管理科學系以班排第 5 畢業，大學期間跨系修習資工課程，並以高速公路事故嚴重度研究在 ",
+    "M.S. in CSIE, NCKU · 2026": "成大資工碩士（2024－2026）",
+    "IIR Lab · Prof. Jung-Hsien Chiang": "智慧型資訊擷取實驗室（蔣榮先教授）",
+    "Taipei, Taiwan": "台北，台灣",
+    "TOEIC 865 · Gold Certificate": "TOEIC 865（金色證書）",
+    "ACADEMIC BACKGROUND": "EDUCATION",
+    "2019–2026 · National Cheng Kung University and National Taiwan University": "Academic Journey · 2019 — 2026",
+    "M.S. in Computer Science and Information Engineering": "資訊工程研究所 · 碩士",
+    "National Cheng Kung University": "國立成功大學 ",
+    "Sep 2024 – Jul 2026": "2024.09 — 2026.07",
+    "IIR Lab · Advised by Prof. Jung-Hsien Chiang": "智慧型資訊擷取實驗室（IIR Lab）｜指導教授：蔣榮先教授",
+    " · Flow matching, inverse problems, image restoration, and computer vision": "流匹配、逆問題、影像修復、電腦視覺",
+    "Research areas": "研究主題｜",
+    " · Flow-Guided Efficient Dual-Stage Image Restoration Balancing Fidelity and Human-to-Machine Preference for Lossy Compression": "FDIR — 基於單步流匹配兼顧人類與機器偏好之有損壓縮影像高保真修復",
+    "Master’s thesis": "碩士論文｜",
+    " · Maintained a dialysis risk prediction and patient management system with NCKU Hospital’s nephrology team. Contributed to a national smart hospital initiative for older adults.": "與成大醫院腎臟科合作維護 IDH 預測與病患管理系統、參與國家級高齡智慧醫院生態系典範計畫",
+    "Lab projects": "實驗室計畫：",
+    "First-author preprint": "arXiv 預印本（第一作者）",
+    "Graduate coursework in Civil Engineering": "土木工程研究所（休學）",
+    "National Taiwan University": "國立臺灣大學",
+    "Sep 2023 – Aug 2024": "2023.09 — 2024.08",
+    "GPA 4.09 / 4.30": "GPA：4.09 / 4.3",
+    "Studied computer vision, artificial intelligence, and cloud-native development. My coursework included an application development project with TSMC and a video compression challenge with MediaTek, where I placed first.": "跨域修習資工電機課程：電腦視覺（與聯發科競賽第一名）、人工智慧、雲原生應用程式開發（台積電合作）",
+    "I took a leave of absence from the program to pursue a master’s degree in computer science at NCKU.": "修習電腦視覺與人工智慧課程後，決定轉往成大資工所攻讀碩士。",
+    "B.S. in Transportation and Communication Management Science": "交通管理科學系 · 學士",
+    "Sep 2019 – Jun 2023": "2019.09 — 2023.06",
+    "Class rank 5 · GPA 3.96 · 174 credits completed, 128 required": "班排第 5｜GPA：3.96｜畢業學分 174（門檻 128）",
+    " · With Prof. P. C. Lin, I studied what contributes to atypical highway crashes and built models to predict their severity. The National Science and Technology Council (NSTC) funded the project.": "機器學習分析高速公路非典型事故因素及預測嚴重度（指導教授：林珮珺 教授），通過國科會大專學生研究計畫",
+    "Undergraduate research": "大學專題：",
+    " · Far Eastern Electronic Toll Collection ITS Scholarship for students in the top 20% of their class": "遠通智慧運輸（ITS）獎助學金（班排前 20%）",
+    "Scholarship": "榮譽：",
+    " · Google Developer Student Club, Data Analytics Club, and Piano Club": "Google Developer Student Club（GDSC）、資料分析社、鋼琴社",
+    "Student groups": "社團｜",
+    "Completed the required coursework for the computer science minor, including Database Systems (97), Operating Systems (95), Introductory Programming (95), Dynamic Web Development (92), and Natural Language Processing (92).": "完成資訊工程輔系必修，大量修習資通訊課程：資料庫系統 97、作業系統 95、初階程式設計 95、動態網頁 92、自然語言處理 92",
+    ", 2025(1), 8468192.": ", 2025(1), 8468192.\r\n",
+    " · Lin, P. C., ": "Lin, P. C., ",
+    "Journal article": "SCI 期刊發表：",
+    "MASTER’S THESIS": "MASTER'S RESEARCH",
+    "FDIR Image Restoration": "碩士論文深度解析",
+    "Flow-Guided Efficient Dual-Stage Image Restoration Balancing Fidelity and Human-to-Machine Preference for Lossy Compression": "FDIR — 基於單步流匹配兼顧人類與機器偏好之有損壓縮影像高保真修復",
+    "Problem": "問題與挑戰",
+    "Method": "雙階段架構",
+    "Evaluation": "三維度評估",
+    "Results": "研究成果",
+    "What does compression take away?": "研究背景",
+    "JPEG and WebP can leave visible blocks, halos around edges, and patches of uneven color. These artifacts can obscure an object’s outline or change the features a model uses to match two images.": "JPEG 與 WebP 壓縮會造成區塊效應、邊緣振鈴與色彩偏移。這些失真會模糊物體的輪廓，也會改變模型用來辨識物體或比對影像的特徵。",
+    "I designed FDIR to recover structure first, then use the compressed input to refine the details.": "FDIR 先恢復整體結構，再依據壓縮影像保留下來的資訊修正細節。",
+    "A model can smooth away fine edges or invent convincing textures. Both can hurt recognition. ": "回歸模型容易把細節抹平，生成模型則可能補上原圖中不存在的紋理。影像變清楚後，模型的辨識結果仍可能變差。",
+    "The challenge is to recover actual detail. ": "研究挑戰｜",
+    "Lossy compression": "有損壓縮造成的失真",
+    "Harder to see and recognize details": "影響人眼觀感與機器辨識",
+    "Blocking · Ringing · Lost texture": "區塊效應 · 邊緣振鈴 · 紋理流失",
+    "(JPEG / WebP)": "（JPEG / WebP）",
+    "Compressed image": "壓縮影像",
+    "Recover structure": "恢復整體結構",
+    "One latent flow step": "品質因子引導單步流匹配",
+    "SD3 with LoRA": "SD3 搭配 LoRA 微調",
+    "Refine details": "修復局部細節",
+    "Pixel residuals": "預測像素殘差",
+    "Dual-input U-Net": "雙輸入 U-Net",
+    "For people and models": "兼顧人眼與機器辨識",
+    "Restored image": "修復後的影像",
+    "Quality-Guided One-Step Flow Matching (QO-Flow) uses the compression quality factor to guide a single step in latent space. Flow-Conditioned Detail Refinement (FCDR) takes both that estimate and the compressed image. Its U-Net predicts a correction and adds it to the compressed pixels, preserving the details that survived compression.": "第一階段 QO-Flow 以壓縮品質因子（QF）為條件，在潛在空間執行一次流匹配，還原整體結構。第二階段 FCDR 將第一階段的估計結果和壓縮影像一起送入 U-Net，預測每個像素的修正量，再直接加回壓縮影像，保留仍可辨識的原始細節。",
+    "How the stages work together. ": "雙階段的分工｜",
+    "Three ways to evaluate a restored image": "三維度評估指標（Beyond the Perception–Distortion Tradeoff）",
+    "I compared each result with the original and tested how 12 vision models used the restored images.": "除了比對原圖與修復結果，也透過 12 個視覺模型檢驗影像修復對三種下游任務的影響。",
+    "Fidelity": "Fidelity 保真度",
+    "How closely do the pixels and structures match the original?": "修復後的像素與結構有多接近原圖？",
+    "Perceptual quality": "Perception 感知品質",
+    "How closely do the restored images match the originals in visual features and overall distribution?": "修復影像的視覺特徵與整體分布有多接近原圖？",
+    "Machine preference": "機器偏好",
+    "Does restoration help segmentation, object detection, or image retrieval?": "修復後的影像能否改善分割、物件偵測與影像檢索？",
+    "FDIR uses two forward passes, one per stage. A 256 × 256 image took 47.41 ms on average over 100 runs on an NVIDIA RTX 4090.": "兩個階段各執行一次前向傳遞。在 NVIDIA RTX 4090 上以 256 × 256 影像測試 100 次，平均每張耗時 47.41 毫秒。",
+    "Inference speed. ": "推論效率｜",
+    "I trained FDIR on 3,450 DF2K images, using 800 from DIV2K and 2,650 from Flickr2K. I adapted the pretrained SD3 model with LoRA and trained the refinement network from scratch.": "使用 DF2K 的 3,450 張影像，其中 800 張來自 DIV2K，2,650 張來自 Flickr2K。第一階段以 LoRA 微調 SD3，第二階段從頭訓練細節修復網路。",
+    "Training data. ": "訓練資料｜",
+    "At quality factors 1 and 5, FDIR achieved the highest PSNR and SSIM among the tested methods on LIVE1 and DIV2K-Val. At QF 5 on DIV2K-Val, PSNR rose from 24.20 to 26.56 dB and LPIPS fell from 0.446 to 0.317.": "在 QF 1 與 5 下，FDIR 在 LIVE1 與 DIV2K-Val 的 PSNR、SSIM 均為比較方法中最高。以 DIV2K-Val 的 QF 5 為例，PSNR 從 24.20 提升至 26.56 dB，LPIPS 從 0.446 降至 0.317。",
+    "JPEG restoration. ": "JPEG 修復｜",
+    "At QF 5 on DIV2K-Val, FDIR raised PSNR from 28.41 to 30.03 dB and SSIM from 0.803 to 0.847.": "在 DIV2K-Val 的 QF 5 測試中，PSNR 從 28.41 提升至 30.03 dB，SSIM 從 0.803 提升至 0.847。",
+    "WebP restoration. ": "WebP 修復｜",
+    "At JPEG QF 20, COCO detection improved from 44.87 to 52.36 mAP. At QF 30, ImageNet retrieval accuracy slipped from 74.89% to 74.78%. The effect of restoration depended on the task.": "在 JPEG QF 20 下，COCO 物件偵測的 mAP 從 44.87 提升至 52.36。在 QF 30 下，ImageNet 檢索的 Top-1 準確率則從 74.89% 略降至 74.78%。修復對不同任務的影響並不一致。",
+    "Downstream tasks. ": "下游任務｜",
+    "SELECTED WORK": "SELECTED WORKS",
+    "Projects & competitions": "精選競賽與作品集",
+    "Research, clinical software, and engineering projects": "Featured Competitions, Research Systems & Projects",
+    "🏆 Grand Prize": "🏆 全國特優",
+    "GenDB · A natural language database assistant": "GenAI Stars 生成式 AI 百工百業應用選拔 · GenDB",
+    "NSTC GenAI Stars · Oct 2024 · Full-stack development and machine learning": "NSTC 國科會 · 2024.10 · FULL-STACK & AI ENGINEER",
+    " to fine-tune Llama 3 for SQL generation. GenDB lets users describe their data, design a schema, generate an entity–relationship diagram, and update records without writing SQL. We built the interface in React and connected it to a Flask backend, MySQL, and the GPT API.": " 微調 LLaMA-3，使 LLM 能自動生成 SQL 指令並直接操作資料庫，打造「無程式碼資料庫管理」解決方案——讓不具技術背景的使用者也能透過自然語言完成 DB 設計、ERD 產生與資料操作。前端 React、後端 Flask，整合 GPT API。",
+    "ORPO and LoRA": "ORPO 演算法搭配 LoRA",
+    "Our team used ": "透過 ",
+    "View award entry ": "作品連結 ",
+    "Clinical use": "臨床部署",
+    "Predicting low blood pressure during dialysis": "成大醫院 IDH 透析低血壓 AI 預測系統",
+    "NCKU Hospital · Nephrology": "NCKUH 腎臟科合作 · ML + FULL-STACK",
+    "I trained a sequence model to predict intradialytic hypotension (IDH). Working with the nephrology team, I built a Django application for entering treatment records, monitoring patients in real time, and displaying risk alerts.": "建立序列型 AI 模型預測透析中低血壓（IDH）事件，以 Django 搭建完整前後端與病患管理介面，包含 IDH 風險分級警示燈號、透析紀錄填寫與即時監控看板，與成大醫院腎臟科合作供臨床使用。",
+    "🥇 1st Place": "🥇 第一名",
+    "Global motion compensation for video compression": "Global Motion Compensation 影片壓縮",
+    "NTU Electrical Engineering × MediaTek · 2024": "NTUEE 電腦視覺 × MediaTek 聯發科 · 2024",
+    "The challenge was to choose 12 transformations from more than 1,000 candidates. I filtered homographies, ranked the remaining candidates, and refined the best combinations locally to align video frames. My solution ranked first on the course leaderboard.": "實作全域運動補償（GMC）進行影片壓縮。面對 C(1000+, 12) 的龐大組合搜尋空間，設計高效演算法（Homography 過濾 → Top-K 選擇 → 局部最佳化），僅以仿射/投影/透視變換找出最佳組合，奪下競賽 Leaderboard 第一。",
+    "📝 Journal article": "📝 SCI 期刊",
+    "Predicting crash severity on Taiwan’s highways": "台灣公路事故嚴重度預測研究",
+    "We combined electronic toll records with data on weather, lighting, time of day, location, and vehicle type. We used LASSO, random forests, XGBoost, SMOTE, and Apriori to study crash patterns and predict severity. The prediction model achieved an F1 score of 0.90.": "結合台灣 ETC 電子收費系統高解析度數據，以 XGBoost、LASSO、Random Forest 進行特徵工程與交叉驗證，搭配 SMOTE 資料平衡與 Apriori 關聯分析，挖掘光線、天氣、時段、地點、車型等非典型事故因素，嚴重度預測 F1-score 達 90%。",
+    "Read the paper ": "DOI 全文 ",
+    "📄 First author": "📄 第一作者",
+    "The Self-Correction Illusion": "The Self-Correction Illusion (LLM Agents)",
+    "arXiv preprint · 2026 · AI and computational linguistics": "arXiv 2026 · cs.AI / cs.CL · FIRST AUTHOR",
+    ". When we attributed the claim to an external source, the models flagged the error significantly more often in 10 of 12 model–domain combinations.": "，保持內容完全一致。在 12 組模型與任務的組合中，有 10 組在改用外部角色標籤後，明確指出錯誤的比例顯著提高。",
+    "message role": "訊息的角色標籤",
+    "We presented language models with the same incorrect claim, changing only the ": "同一段錯誤敘述，若分別標示為模型自己的想法、使用者訊息、工具回覆或系統記憶，模型指出錯誤的機率是否相同？我們只改動",
+    "Visual restaurant search": "智慧餐廳推薦系統",
+    "IIR Lab · Generative AI": "IIR 實驗室 PROJECT · GENAI DEVELOPER",
+    " to interpret the request, then generates a reference image with a diffusion model. A Django application compares that image with local restaurant photos to find similar dishes.": " 理解使用者需求，再由 Diffusion Model 生成理想餐點圖片，與資料庫圖片計算相似度檢索出最匹配的餐廳。Django 全端建置，整合在地餐廳資料。",
+    "retrieval-augmented generation and query rewriting": "RAG 與 Prompt Rewriting",
+    "A diner describes a meal. The system uses ": "LLM 結合 ",
+    "Medical question answering": "醫療診斷 LLM 智慧助手",
+    "NCKU · Language models": "成大資工專論課程 · LLM RESEARCHER",
+    " to fine-tune a language model on medical examples. I tested prompts for step-by-step reasoning and built a Flask interface for asking questions about clinical cases.": " 微調醫療領域 LLM，結合 Chain-of-Thought Prompt Engineering 提升臨床推理品質，並以 Flask 建立網頁介面，提供病例描述與診斷建議問答。",
+    "ORPO with LoRA": "ORPO + LoRA",
+    "I combined ": "採用 ",
+    "Hand fracture detection in X-rays": "手骨骨裂 X-Ray 影像偵測系統",
+    "NCKU · Image processing": "成大資工影像處理課程 · CV ENGINEER",
+    " to locate fractures at different angles. I built an interface for uploading, preprocessing, annotating, and evaluating X-rays. The model achieved about 90% accuracy and an IoU above 0.7.": "（方向性邊界框）辨識不同角度的手部骨裂位置，建置影像上傳、前處理、標記與評估介面。測試準確率約 90%，IoU 超過 0.7。",
+    "YOLOv8 with oriented bounding boxes": "YOLOv8 搭配 OBB",
+    "I used ": "使用 ",
+    "Meal ordering platform": "互動式點餐平台",
+    "NTU × TSMC · Cloud-native development": "台大資工 × 台積電 TSMC 雲原生課程",
+    "I built ordering features for diners and vendors across 15 sites, including menus, carts, order tracking, and reviews. The React frontend used a REST API built with Express and Node.js. I used Sequelize with MySQL and wrote unit tests in Jest.": "Web 2.0 互動點餐平台，支援消費者端與商家端雙端操作（15 個廠區、餐廳瀏覽、購物車、訂單追蹤、評價系統）。React + Node.js (Express) 實作 RESTful API，串接 MySQL（Sequelize ORM），以 JEST 單元測試確保品質。",
+    "YOLOv2 acceleration on the PYNQ-Z2": "YOLOv2 硬體加速系統（PYNQ-Z2）",
+    "NCKU · Deep learning hardware": "成大資工深度學習積體電路設計",
+    "I implemented a YOLOv2 accelerator on an FPGA. I used AXI4 for DRAM transfers, rearranged weights in memory, and alternated between two on-chip buffers so that data loading and computation could overlap.": "於 FPGA（PYNQ-Z2）上實作 YOLOv2 加速器：DRAM 資料搬移、On-Chip Buffer、Ping-Pong Buffering、AXI4 介面與優化權重排列，完成軟硬體協同的即時物件偵測系統。",
+    "INDUSTRY EXPERIENCE": "WORK EXPERIENCE",
+    "Internships": "專業實習經歷",
+    "Software development and data analysis": "Industry Internships",
+    "Taiwan Mobile": "台灣大哥大 Taiwan Mobile",
+    "IT Intern · Systems development and architecture · Taipei": "IT 實習生｜資訊架構與系統開發 · 台北",
+    "Jul – Oct 2023": "2023.07 — 2023.10",
+    " so teams could create their own applications.": " 開發企業低代碼平台，讓企業能自主建置內部系統",
+    "Spring Boot, MongoDB, Drools, and Maven": "Spring Boot + MongoDB + Drools + Maven",
+    "Built components for an internal low-code platform with ": "使用 ",
+    "20% faster.": "20%",
+    "Worked on the internal search engine with the goal of making searches ": "協助優化企業內部搜尋引擎，目標是將搜尋速度提升 ",
+    "Contributed to database design, reusable components, and backend microservices throughout the software development cycle.": "參與系統元件設計、資料庫設計優化與後端微服務架構，完整體驗大型軟體開發生命週期（SDLC）",
+    "KDAN Mobile": "KDAN 凱鈿行動科技",
+    "Data Analysis Intern · Tainan": "資料科學專案實習生 · 台南",
+    "Apr – Jun 2022": "2022.04 — 2022.06",
+    " to predict which subscribers were likely to opt out.": " 建模預測訂閱取消行為",
+    "XGBoost, LDA, and SVMs": "XGBoost、LDA、SVM",
+    "Analyzed marketing email data with ": "分析電子郵件行銷（EDM）數據，以 ",
+    " to classify email subject lines and identify patterns associated with spam reports.": " 進行主旨語意分類，精準辨識垃圾郵件特徵模式",
+    "Used ": "運用 ",
+    "50%.": "50%",
+    "Used SMOTE to address class imbalance. The project aimed to reduce unsubscribes and spam reports by about ": "結合 SMOTE 處理資料不平衡，預期降低退訂率與垃圾郵件檢舉率約 ",
+    "TOOLKIT": "TECHNICAL SKILLS",
+    "Technical skills": "技術能力",
+    "5+ years of experience in machine learning, deep learning, and full-stack development": "5+ years of hands-on ML/DL & full-stack development",
+    "AI & machine learning": "AI / ML 研究",
+    "Computer vision (OpenCV / YOLO)": "Computer Vision（OpenCV / YOLO）",
+    "LLM fine-tuning (LoRA / ORPO)": "LLM Fine-tuning（LoRA / ORPO）",
+    "Programming languages": "程式語言",
+    "Full-stack development": "Web 全端開發",
+    "Node.js (Express)": "Node.js（Express）",
+    "Hardware & tools": "硬體與工具",
+    " · Native": "｜母語",
+    "Mandarin Chinese": "中文（繁體）",
+    " · TOEIC 865, Gold Certificate": "｜TOEIC 865 金色證書 — 專業工作流利程度",
+    "English": "英文",
+    "RECOGNITION": "HONORS & AWARDS",
+    "Honors & awards": "榮譽與獎項",
+    "Competitions, publications, and scholarships": "Competition Awards & Academic Recognition",
+    "GenDB, a generative AI assistant for creating and updating databases": "數位轉型時代——以生成式 AI 幫助架設和更新資料庫",
+    "Grand Prize": "特優",
+    "NSTC GenAI Stars · ": "國科會 GenAI Stars 生成式 AI 百工百業應用選拔 ",
+    "First on the global motion compensation leaderboard": "Global Motion Compensation Leaderboard 1st",
+    "1st place": "第一名",
+    "NTU × MediaTek Computer Vision Challenge · ": "NTUEE 電腦視覺競賽 × 聯發科 MediaTek ",
+    "Predicting accident severity on Taiwan’s highways using machine learning and electronic toll records": "Predicting Accident Severity on Taiwan Highways Using ML and ETC Data",
+    "Journal publication · ": "SCI 期刊發表：",
+    "Third edition · Generative AI services": "創新科技應用 · 生成式 AI 服務",
+    "Tech New Stars · Finalist": "第三屆 Tech New Stars 科技新秀大賽 入圍",
+    "YESP · YouBike Extreme Scrum Planning": "YESP — YouBike Extreme Scrum Planning",
+    "Ministry of Digital Affairs Data Innovation Competition · Top 20": "數位發展部 數據驅動創新應用大賽 前 20 強",
+    "Predicting MBTI personality types from text with BERT": "MBTI 文本分析及預測（NLP / BERT）",
+    "NCKU Innovation and Development Competition · Honorable Mention": "成大敏求智慧運算學院 創新與發展競賽 佳作",
+    "Scooter parking space detection with YOLO": "機車 P 醬——YOLO 機車停車位影像辨識",
+    "2nd place": "第二名",
+    "Ministry of Education Coding-X Competition · ": "教育部數位創新實驗計畫 Coding-X 專案競賽 ",
+    "Awarded to students in the top 20% of their class": "班排前 20% 成績優異獎助",
+    "Far Eastern Electronic Toll Collection ITS Scholarship": "遠通智慧運輸（ITS）獎助學金",
+    "CONTACT": "GET IN TOUCH",
+    "Get in touch": "與我聯繫",
+    "I welcome conversations about research collaborations and engineering opportunities.": "Open to research collaboration & engineering opportunities",
+    "Taipei, Taiwan (R.O.C.)": "台北，台灣 Taipei, Taiwan (R.O.C.)",
+    " Email me": " 寄送 Email",
+    " View GitHub": " 查看 GitHub",
+    ". All rights reserved.": ". All Rights Reserved.",
+    "Kuan-Yen Chen (Eric)": "陳冠言 Kuan-Yen Chen (Eric)",
+    "M.S. in Computer Science and Information Engineering · NCKU · IIR Lab": "國立成功大學 資訊工程碩士 · 智慧型資訊擷取實驗室（IIR Lab）"
+};
+  const toggle = document.getElementById('language');
+  const menu = document.getElementById('hamburger');
+  const photo = document.querySelector('.hero-photo img');
+  const description = document.querySelector('meta[name="description"]');
+  const englishTitle = document.title, englishDescription = description.content;
+  const nodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const key = Object.prototype.hasOwnProperty.call(dictionary, node.data) ? node.data : node.data.trimEnd();
+    if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+      nodes.push([node, node.data, dictionary[key] + node.data.slice(key.length)]);
+    }
+  }
+  function setLanguage(chinese) {
+    const section = document.elementFromPoint(innerWidth/2,Math.min(185,innerHeight*.4))
+      ?.closest('section, .pcard, .exp-card, .tcard, .thesis-box, .skill-group, .honor, header, footer');
+    const previousTop = section?.getBoundingClientRect().top;
+    for (const [node, en, zh] of nodes) node.data = chinese ? zh : en;
+    document.documentElement.lang = chinese ? 'zh-TW' : 'en';
+    document.title = chinese ? '陳冠言 Eric Chen | 人工智慧研究與工程作品集' : englishTitle;
+    description.content = chinese ? '陳冠言，國立成功大學資訊工程碩士。研究與作品涵蓋流匹配、影像修復、電腦視覺、生成式 AI 與全端開發。' : englishDescription;
+    toggle.textContent = chinese ? 'EN' : '中文';
+    toggle.lang = chinese ? 'en' : 'zh-TW';
+    toggle.setAttribute('aria-label',chinese ? 'Switch to English' : '切換至繁體中文');
+    menu.setAttribute('aria-label',chinese ? '選單' : 'Menu');
+    photo.alt = chinese ? '陳冠言 Eric Chen 個人照片' : 'Kuan-Yen (Eric) Chen';
+    if (section) window.scrollBy({top:section.getBoundingClientRect().top-previousTop,behavior:'instant'});
+    window.dispatchEvent(new Event('resize'));
+  }
+  toggle.addEventListener('click', () => setLanguage(document.documentElement.lang === 'en'));
+})();
+</script>
+</body>
+</html>
